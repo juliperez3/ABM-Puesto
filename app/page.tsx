@@ -26,28 +26,27 @@ type Puesto = {
   carreras: string[]
 }
 
-// Datos de ejemplo
 const carrerasIniciales: Carrera[] = [
   {
-    codCarrera: "CAR001",
+    codCarrera: "C1001",
     nombreCarrera: "Ingeniería en Sistemas",
     descripcionCarrera: "Carrera de grado en sistemas de información",
     fechaBajaCarrera: null,
   },
   {
-    codCarrera: "CAR002",
+    codCarrera: "C1002",
     nombreCarrera: "Licenciatura en Administración",
     descripcionCarrera: "Carrera de grado en administración de empresas",
     fechaBajaCarrera: null,
   },
   {
-    codCarrera: "CAR003",
+    codCarrera: "C1003",
     nombreCarrera: "Ingeniería Industrial",
     descripcionCarrera: "Carrera de grado en ingeniería industrial",
     fechaBajaCarrera: null,
   },
   {
-    codCarrera: "CAR004",
+    codCarrera: "C1004",
     nombreCarrera: "Contador Público",
     descripcionCarrera: "Carrera de grado en ciencias económicas",
     fechaBajaCarrera: null,
@@ -60,21 +59,21 @@ const puestosIniciales: Puesto[] = [
     nombrePuesto: "Desarrollador Full Stack",
     descripcionPuesto: "Desarrollo de aplicaciones web completas",
     fechaBajaPuesto: null,
-    carreras: ["CAR001"],
+    carreras: ["C1001"],
   },
   {
     codPuesto: "P002",
     nombrePuesto: "Analista de Datos",
     descripcionPuesto: "Análisis y visualización de datos empresariales",
     fechaBajaPuesto: null,
-    carreras: ["CAR001", "CAR002"],
+    carreras: ["C1001", "C1002"],
   },
   {
     codPuesto: "P003",
     nombrePuesto: "Asistente Administrativo",
     descripcionPuesto: "Soporte en tareas administrativas generales",
     fechaBajaPuesto: null,
-    carreras: ["CAR002", "CAR004"],
+    carreras: ["C1002", "C1004"],
   },
 ]
 
@@ -368,7 +367,7 @@ export default function ABMPuestos() {
                   id="nombrePuesto"
                   value={formData.nombrePuesto}
                   onChange={(e) => setFormData({ ...formData, nombrePuesto: e.target.value })}
-                  placeholder="Ej: Desarrollador Full Stack"
+                  placeholder="Ej: Jefe de Obra"
                   className="mt-2"
                 />
               </div>
@@ -445,13 +444,11 @@ export default function ABMPuestos() {
                 <ul className="space-y-2 text-blue-800 text-sm">
                   <li className="flex items-start">
                     <span className="mr-2">•</span>
-                    <span>
-                      Ingrese "Desarrollador Full Stack" para simular alta exitosa con carreras de Ingeniería.
-                    </span>
+                    <span>Ingrese nombre y descripcion del puesto para simular alta exitosa.</span>
                   </li>
                   <li className="flex items-start">
                     <span className="mr-2">•</span>
-                    <span>Deje campos vacíos o ingrese menos de 3 caracteres para simular datos inválidos.</span>
+                    <span>Ingrese numeros o caracteres especiales para simular datos inválidos.</span>
                   </li>
                   <li className="flex items-start">
                     <span className="mr-2">•</span>
