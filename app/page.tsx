@@ -213,21 +213,18 @@ export default function ABMPuestos() {
 
   // Handler para dar de baja
   const handleDarDeBaja = () => {
-    // Simulación de verificación de proyectos activos
-    const tieneProyectosActivos = Math.random() > 0.5
-
-    if (tieneProyectosActivos) {
+    // Check if the position is P001
+    if (puestoSeleccionado?.codPuesto === "P001") {
       setError("Usted no puede dar de baja este puesto debido a que se encuentra en uso.")
-      // setMostrarConfirmacionBaja(false) // This was removed as the modal is gone
       return
     }
 
+    // For all other positions, set fechaBajaPuesto to current date
     setPuestos(
       puestos.map((p) =>
         p.codPuesto === puestoSeleccionado?.codPuesto ? { ...p, fechaBajaPuesto: new Date().toISOString() } : p,
       ),
     )
-    // setMostrarConfirmacionBaja(false) // This was removed as the modal is gone
     setVista("lista")
     setPuestoSeleccionado(null)
   }
@@ -291,48 +288,50 @@ export default function ABMPuestos() {
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-slate-200">
-                    <th className="text-left py-3 px-4 text-slate-600 font-medium">Código</th>
-                    <th className="text-left py-3 px-4 text-slate-600 font-medium">Nombre del Puesto</th>
-                    <th className="text-left py-3 px-4 text-slate-600 font-medium">Descripción</th>
-                    <th className="text-left py-3 px-4 text-slate-600 font-medium">Carreras</th>
-                    <th className="text-left py-3 px-4 text-slate-600 font-medium">Acciones</th>
+                    <th className="text-center py-3 px-4 text-slate-600 font-medium">Código</th>
+                    <th className="text-center py-3 px-4 text-slate-600 font-medium">Nombre del Puesto</th>
+                    <th className="text-center py-3 px-4 text-slate-600 font-medium">Descripción</th>
+                    <th className="text-center py-3 px-4 text-slate-600 font-medium">Carreras</th>
+                    <th className="text-center py-3 px-4 text-slate-600 font-medium">Fecha de Baja</th>
+                    <th className="text-center py-3 px-4 text-slate-600 font-medium">Acciones</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {puestos
-                    .filter((p) => p.fechaBajaPuesto === null)
-                    .map((puesto) => (
-                      <tr key={puesto.codPuesto} className="border-b border-slate-100 hover:bg-slate-50">
-                        <td className="py-3 px-4 text-slate-900">{puesto.codPuesto}</td>
-                        <td className="py-3 px-4 text-slate-900">{puesto.nombrePuesto}</td>
-                        <td className="py-3 px-4 text-slate-600">{puesto.descripcionPuesto}</td>
-                        <td className="py-3 px-4 text-slate-600">
-                          {puesto.carreras.map((c) => getNombreCarrera(c)).join(", ")}
-                        </td>
-                        <td className="py-3 px-4">
-                          <div className="flex gap-2">
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => handleSeleccionarPuesto(puesto, "modificar")}
-                              className="text-slate-700 border-slate-300"
-                            >
-                              <Pencil className="w-4 h-4 mr-1" />
-                              Modificar
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => handleSeleccionarPuesto(puesto, "baja")}
-                              className="text-slate-700 border-slate-300"
-                            >
-                              <Trash2 className="w-4 h-4 mr-1" />
-                              Dar de Baja
-                            </Button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
+                  {puestos.map((puesto) => (
+                    <tr key={puesto.codPuesto} className="border-b border-slate-100 hover:bg-slate-50">
+                      <td className="py-3 px-4 text-slate-900 text-center">{puesto.codPuesto}</td>
+                      <td className="py-3 px-4 text-slate-900 text-center">{puesto.nombrePuesto}</td>
+                      <td className="py-3 px-4 text-slate-600 text-center">{puesto.descripcionPuesto}</td>
+                      <td className="py-3 px-4 text-slate-600 text-center">
+                        {puesto.carreras.map((c) => getNombreCarrera(c)).join(", ")}
+                      </td>
+                      <td className="py-3 px-4 text-slate-600 text-center">
+                        {puesto.fechaBajaPuesto ? new Date(puesto.fechaBajaPuesto).toLocaleDateString("es-AR") : "-"}
+                      </td>
+                      <td className="py-3 px-4 text-center">
+                        <div className="flex gap-2 justify-center">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleSeleccionarPuesto(puesto, "modificar")}
+                            className="text-slate-700 border-slate-300"
+                          >
+                            <Pencil className="w-4 h-4 mr-1" />
+                            Modificar
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleSeleccionarPuesto(puesto, "baja")}
+                            className="text-slate-700 border-slate-300"
+                          >
+                            <Trash2 className="w-4 h-4 mr-1" />
+                            Dar de Baja
+                          </Button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
